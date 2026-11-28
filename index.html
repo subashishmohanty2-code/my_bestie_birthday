@@ -1,0 +1,524 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday Sonam 💜</title>
+
+<style>
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+ margin:0;
+ font-family:Georgia,serif;
+ color:#604b70;
+ background:linear-gradient(#fffaff,#f0e5fb,#fff8fc);
+ text-align:center;
+}
+button{
+ border:0;border-radius:30px;padding:12px 22px;
+ background:#8058aa;color:white;cursor:pointer;
+ margin:5px;font-size:15px;
+}
+button:hover{background:#68418f}
+header{
+ min-height:90vh;display:grid;place-items:center;
+ padding:30px;background:linear-gradient(135deg,#fffaff,#e9dafa);
+}
+.hero{max-width:750px}
+.eyebrow{letter-spacing:4px;color:#9a79b7}
+h1{font-size:clamp(45px,8vw,80px);color:#68418f}
+.intro{font-size:19px;line-height:1.8}
+section{padding:65px 15px}
+section:nth-child(even){background:#fffaff}
+h2{color:#8058aa;font-size:35px}
+.sub{line-height:1.7;color:#806d8d;margin-bottom:30px}
+.inner{max-width:1100px;margin:auto}
+
+/* PHOTO GALLERY */
+.photo-grid{
+ display:grid;grid-template-columns:repeat(4,1fr);gap:15px;
+}
+.photo-card{
+ background:white;padding:9px;border-radius:16px;
+ box-shadow:0 5px 20px #8058aa22;
+}
+.photo-card img{
+ width:100%;
+ height:260px;
+ object-fit:contain;
+ object-position:center;
+ border-radius:12px;
+ background:#f8f1fc;
+ display:block;
+}
+.photo-card p{font-size:14px}
+
+/* SLIDESHOW */
+.slideshow{
+ max-width:650px;margin:auto;background:white;
+ padding:12px;border-radius:20px;
+}
+.slideshow img{
+ width:100%;height:400px;object-fit:contain;
+ background:#f8f1fc;border-radius:12px;
+}
+.controls{margin-top:15px}
+
+/* COUNTDOWN */
+.countdown-box{
+ max-width:700px;margin:auto;padding:25px;
+ background:white;border-radius:20px;
+}
+.date-row{margin:20px}
+input[type=date]{
+ padding:10px;border:1px solid #d9c5ed;border-radius:10px;
+}
+.count-numbers{
+ display:flex;justify-content:center;gap:12px;flex-wrap:wrap;
+}
+.unit{
+ background:#f5edfb;padding:15px;border-radius:14px;
+ min-width:85px;
+}
+.unit strong{display:block;font-size:28px;color:#68418f}
+
+/* THREE-LAYER CAKE */
+.cake-stage{
+ min-height:450px;display:flex;
+ justify-content:center;align-items:center;
+ overflow:hidden;padding:40px 10px;
+}
+.cake{
+ position:relative;width:min(380px,94vw);
+ height:330px;
+ animation:cakeDrop 1.5s cubic-bezier(.2,.8,.3,1) both;
+}
+.tier{
+ position:absolute;left:50%;
+ transform:translateX(-50%);
+ border-radius:18px 18px 25px 25px;
+ background:linear-gradient(90deg,#b98bdc,#f3dafa 50%,#c49be5);
+ box-shadow:0 9px 0 #9566bd,0 14px 20px #b69adf55;
+}
+.tier-top{top:35px;width:150px;height:85px}
+.tier-middle{top:125px;width:245px;height:85px}
+.tier-bottom{top:215px;width:340px;max-width:100%;height:90px}
+.tier:before{
+ content:"";position:absolute;top:-12px;left:0;
+ width:100%;height:25px;border-radius:50%;
+ background:#fff0fa;
+}
+.candle{
+ position:absolute;top:-65px;z-index:4;
+ width:12px;height:50px;
+ background:repeating-linear-gradient(45deg,#fff 0 6px,#b69adf 6px 12px);
+ border-radius:4px;
+}
+.c1{left:30px}
+.c2{left:69px}
+.c3{left:108px}
+.flame{
+ position:absolute;top:-24px;left:-3px;
+ width:18px;height:24px;
+ background:radial-gradient(#fff8bd,#ffc34f,#ff8350);
+ border-radius:50%;
+ animation:flicker .5s infinite alternate;
+}
+@keyframes flicker{
+ to{transform:rotate(8deg) scale(.85)}
+}
+.blown .flame{display:none}
+.cake-message{
+ position:absolute;z-index:5;top:153px;left:0;
+ width:100%;text-align:center;color:white;
+ font-size:21px;font-weight:bold;
+ text-shadow:2px 2px 5px #70418f;
+ pointer-events:none;
+}
+.cake-message strong{
+ display:block;font-size:32px;
+ letter-spacing:3px;color:#fff3b0;
+}
+@keyframes cakeDrop{
+ 0%{transform:translateY(-450px)}
+ 70%{transform:translateY(15px)}
+ 100%{transform:translateY(0)}
+}
+
+/* LETTER */
+.envelope{
+ width:220px;height:145px;margin:25px auto;
+ background:#d9c8f1;border-radius:12px;
+ display:grid;place-items:center;font-size:60px;
+ cursor:pointer;
+}
+.letter{
+ display:none;max-width:650px;margin:20px auto;
+ padding:25px;background:white;border-radius:18px;
+ text-align:left;line-height:1.9;
+}
+.letter.show{display:block}
+
+/* FINAL SURPRISE */
+.surprise{
+ display:none;max-width:650px;margin:20px auto;
+ padding:25px;background:white;border-radius:18px;
+ font-size:22px;color:#8058aa;line-height:1.7;
+}
+.surprise.show{display:block}
+
+/* MUSIC */
+.music-player{
+ position:fixed;right:12px;bottom:12px;
+ z-index:40;background:white;padding:8px;
+ border-radius:30px;box-shadow:0 5px 15px #8058aa33;
+}
+
+/* CONFETTI */
+#confetti{
+ position:fixed;inset:0;width:100%;height:100%;
+ pointer-events:none;z-index:30;
+}
+footer{padding:35px;background:#f4eafa}
+
+@media(max-width:800px){
+ .photo-grid{grid-template-columns:repeat(2,1fr)}
+ .photo-card img{height:190px}
+}
+@media(max-width:500px){
+ section{padding:45px 12px}
+ .slideshow img{height:320px}
+ .cake{transform:scale(.85)}
+ .cake-message{font-size:17px}
+ .cake-message strong{font-size:25px}
+}
+</style>
+</head>
+
+<body>
+<canvas id="confetti"></canvas>
+
+<!-- MUSIC PLAYER -->
+<div class="music-player">
+ <button onclick="toggleMusic()">🎵 Play / Pause</button>
+ <audio id="birthdaySong" loop>
+  <source src="music/birthday.mp3" type="audio/mpeg">
+ </audio>
+</div>
+
+<!-- HOME -->
+<header>
+ <div class="hero">
+  <p class="eyebrow">A LITTLE SURPRISE MADE FOR YOU</p>
+  <h1>Happy Birthday,<br>Sonam! 💜</h1>
+  <p class="intro">
+   Today is all about celebrating you, your smile,
+   your kindness and all the little things that make you special.
+  </p>
+  <button onclick="document.getElementById('smile').scrollIntoView()">
+   Open Your Surprise ✨
+  </button>
+ </div>
+</header>
+
+<!-- FOUR PHOTO SECTIONS -->
+<main>
+
+<section id="smile">
+<div class="inner">
+<h2>Your Beautiful Smile 🌷</h2>
+<p class="sub">Some moments become special just because of the happiness in them.</p>
+<div class="photo-grid">
+<div class="photo-card"><img src="photos/photo1.jpg"><p>Your smile makes moments brighter.</p></div>
+<div class="photo-card"><img src="photos/photo2.jpg"><p>A little sunshine.</p></div>
+<div class="photo-card"><img src="photos/photo3.jpg"><p>Keep smiling, always.</p></div>
+<div class="photo-card"><img src="photos/photo4.jpg"><p>A memory worth keeping.</p></div>
+</div>
+</div>
+</section>
+
+<section id="heart">
+<div class="inner">
+<h2>A Heart Full of Kindness 💗</h2>
+<p class="sub">The little thoughtful things you do can mean so much.</p>
+<div class="photo-grid">
+<div class="photo-card"><img src="photos/photo5.jpg"><p>Your kindness is lovely.</p></div>
+<div class="photo-card"><img src="photos/photo6.jpg"><p>You make people feel appreciated.</p></div>
+<div class="photo-card"><img src="photos/photo7.jpg"><p>Never lose your spark.</p></div>
+<div class="photo-card"><img src="photos/photo8.jpg"><p>Keep sharing your warmth.</p></div>
+</div>
+</div>
+</section>
+
+<section id="personality">
+<div class="inner">
+<h2>One of a Kind ✨</h2>
+<p class="sub">Your personality, laughter and your own special way.</p>
+<div class="photo-grid">
+<div class="photo-card"><img src="photos/photo9.jpg"><p>Stay wonderfully you.</p></div>
+<div class="photo-card"><img src="photos/photo10.jpg"><p>Your energy is unforgettable.</p></div>
+<div class="photo-card"><img src="photos/photo11.jpg"><p>Keep chasing happy moments.</p></div>
+<div class="photo-card"><img src="photos/photo12.jpg"><p>Your story is still unfolding.</p></div>
+</div>
+</div>
+</section>
+
+<section id="memories">
+<div class="inner">
+<h2>Little Memories, Big Smiles 📸</h2>
+<p class="sub">A few snapshots to make this birthday special.</p>
+<div class="photo-grid">
+<div class="photo-card"><img src="photos/photo13.jpg"><p>One for the memory book.</p></div>
+<div class="photo-card"><img src="photos/photo14.jpg"><p>Moments to look back on.</p></div>
+<div class="photo-card"><img src="photos/photo15.jpg"><p>More laughter ahead.</p></div>
+<div class="photo-card"><img src="photos/photo16.jpg"><p>Many more memories.</p></div>
+</div>
+</div>
+</section>
+
+<!-- SLIDESHOW -->
+<section>
+<div class="inner">
+<h2>Your Photo Story 🎞️</h2>
+<div class="slideshow">
+<img id="slideImage" src="photos/photo1.jpg">
+<div class="controls">
+<button onclick="previousSlide()">← Previous</button>
+<span id="slideCount">1 / 16</span>
+<button onclick="nextSlide()">Next →</button>
+<button id="autoSlideButton" onclick="toggleSlideshow()">▶ Play slideshow</button>
+</div>
+</div>
+</div>
+</section>
+
+<!-- COUNTDOWN -->
+<section>
+<div class="inner">
+<h2>Birthday Countdown 🎂</h2>
+<p class="sub">Choose Sonam's birthday date.</p>
+<div class="countdown-box">
+<div class="date-row">
+<input type="date" id="birthdayDate">
+<button onclick="startCountdown()">Start Countdown</button>
+</div>
+<p id="countdownMessage">Choose a date to see the countdown 💜</p>
+<div class="count-numbers">
+<div class="unit"><strong id="days">--</strong>DAYS</div>
+<div class="unit"><strong id="hours">--</strong>HOURS</div>
+<div class="unit"><strong id="minutes">--</strong>MINUTES</div>
+<div class="unit"><strong id="seconds">--</strong>SECONDS</div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- THREE-LAYER CAKE -->
+<section>
+<div class="inner">
+<h2>Make a Birthday Wish 🕯️</h2>
+<p class="sub">Three candles, three wishes. Make your sweetest wish!</p>
+
+<div class="cake-stage">
+<div class="cake" id="cake">
+
+<div class="tier tier-top">
+<span class="candle c1"><i class="flame"></i></span>
+<span class="candle c2"><i class="flame"></i></span>
+<span class="candle c3"><i class="flame"></i></span>
+</div>
+
+<div class="tier tier-middle"></div>
+<div class="tier tier-bottom"></div>
+
+<div class="cake-message">
+HAPPY BIRTHDAY
+<strong>SONAM 💜</strong>
+</div>
+
+</div>
+</div>
+
+<button onclick="blowCandles()">🌬️ Blow the candles</button>
+<button onclick="relightCandles()">🕯️ Light them again</button>
+<p id="wishMessage">Happy Birthday, Sonam! Make your sweetest wish! 💜🎉</p>
+</div>
+</section>
+
+<!-- LETTER -->
+<section>
+<div class="inner">
+<h2>A Little Letter for You 💌</h2>
+<p class="sub">Open your special envelope.</p>
+<div class="envelope" onclick="toggleLetter()">💌</div>
+
+<div class="letter" id="letter">
+<h3 style="text-align:center;color:#68418f">Dear Sonam,</h3>
+<p>
+Wishing you a very happy birthday! May this new year of your life
+bring you lovely opportunities, peaceful days, laughter and
+memories that make you smile.
+</p>
+<p>
+Keep being yourself, keep believing in your dreams and never
+forget how much the little things you do can brighten someone's day.
+</p>
+<p>Have the sweetest birthday and an amazing year ahead! 💜</p>
+<p style="text-align:right">With warm wishes ✨</p>
+</div>
+</div>
+</section>
+
+<!-- FINAL SURPRISE -->
+<section>
+<div class="inner">
+<h2>One Last Surprise 🎁</h2>
+<p class="sub">Tap below to reveal your final birthday message.</p>
+<button onclick="showSurprise()">Open the final surprise 💜</button>
+<div class="surprise" id="surprise">
+May your days be filled with happiness, your dreams find their way,
+and your smile never run out of reasons.
+Happy Birthday, Sonam! 🎂💜✨
+</div>
+</div>
+</section>
+
+</main>
+
+<footer>Made with 💜 especially for Sonam · Happy Birthday!</footer>
+
+<script>
+// MUSIC
+async function toggleMusic(){
+ const song=document.getElementById("birthdaySong");
+ try{
+  if(song.paused){await song.play();}
+  else{song.pause();}
+ }catch(e){
+  alert("Check that music/birthday.mp3 exists in your music folder.");
+ }
+}
+
+// SLIDESHOW
+const photos=Array.from({length:16},(_,i)=>`photos/photo${i+1}.jpg`);
+let slideIndex=0;
+let slideshowTimer=null;
+
+function showSlide(){
+ document.getElementById("slideImage").src=photos[slideIndex];
+ document.getElementById("slideCount").textContent=
+ (slideIndex+1)+" / "+photos.length;
+}
+function nextSlide(){
+ slideIndex=(slideIndex+1)%photos.length;
+ showSlide();
+}
+function previousSlide(){
+ slideIndex=(slideIndex-1+photos.length)%photos.length;
+ showSlide();
+}
+function toggleSlideshow(){
+ const button=document.getElementById("autoSlideButton");
+ if(slideshowTimer){
+  clearInterval(slideshowTimer);
+  slideshowTimer=null;
+  button.textContent="▶ Play slideshow";
+ }else{
+  slideshowTimer=setInterval(nextSlide,2500);
+  button.textContent="❚❚ Pause slideshow";
+ }
+}
+
+// COUNTDOWN
+let countdownTimer=null;
+function startCountdown(){
+ const value=document.getElementById("birthdayDate").value;
+ if(!value){alert("Please choose the birthday date first.");return;}
+ if(countdownTimer)clearInterval(countdownTimer);
+
+ const parts=value.split("-").map(Number);
+ const month=parts[1]-1;
+ const day=parts[2];
+
+ function update(){
+  const now=new Date();
+  let target=new Date(now.getFullYear(),month,day);
+  if(target<=now){
+   target=new Date(now.getFullYear()+1,month,day);
+  }
+  const diff=target-now;
+
+  document.getElementById("countdownMessage").textContent=
+   "Counting down to your special day 💜";
+  document.getElementById("days").textContent=Math.floor(diff/86400000);
+  document.getElementById("hours").textContent=Math.floor(diff/3600000)%24;
+  document.getElementById("minutes").textContent=Math.floor(diff/60000)%60;
+  document.getElementById("seconds").textContent=Math.floor(diff/1000)%60;
+ }
+ update();
+ countdownTimer=setInterval(update,1000);
+}
+
+// CAKE
+function blowCandles(){
+ document.getElementById("cake").classList.add("blown");
+ document.getElementById("wishMessage").textContent=
+ "Wish made! Happy Birthday, Sonam! 💜🎉";
+ launchConfetti();
+}
+function relightCandles(){
+ document.getElementById("cake").classList.remove("blown");
+ document.getElementById("wishMessage").textContent=
+ "The candles are glowing again. Make another wish! 🕯️";
+}
+
+// LETTER AND SURPRISE
+function toggleLetter(){
+ document.getElementById("letter").classList.toggle("show");
+}
+function showSurprise(){
+ document.getElementById("surprise").classList.add("show");
+ launchConfetti();
+}
+
+// CONFETTI
+function launchConfetti(){
+ const canvas=document.getElementById("confetti");
+ const ctx=canvas.getContext("2d");
+ const dpr=window.devicePixelRatio||1;
+ canvas.width=window.innerWidth*dpr;
+ canvas.height=window.innerHeight*dpr;
+ ctx.scale(dpr,dpr);
+
+ const pieces=Array.from({length:120},()=>({
+  x:Math.random()*window.innerWidth,
+  y:-20-Math.random()*window.innerHeight*.4,
+  size:4+Math.random()*6,
+  speed:2+Math.random()*4,
+  drift:(Math.random()-.5)*3,
+  rotation:Math.random()*6
+ }));
+
+ let frame=0;
+ function draw(){
+  ctx.clearRect(0,0,window.innerWidth,window.innerHeight);
+  pieces.forEach(p=>{
+   p.x+=p.drift;p.y+=p.speed;p.rotation+=.08;
+   ctx.save();
+   ctx.translate(p.x,p.y);
+   ctx.rotate(p.rotation);
+   ctx.fillStyle="#c6a0e8";
+   ctx.fillRect(-p.size/2,-p.size/2,p.size,p.size*.65);
+   ctx.restore();
+  });
+  frame++;
+  if(frame<150)requestAnimationFrame(draw);
+  else ctx.clearRect(0,0,window.innerWidth,window.innerHeight);
+ }
+ draw();
+}
+</script>
+</body>
+</html>
